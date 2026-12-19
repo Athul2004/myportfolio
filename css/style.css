@@ -506,6 +506,32 @@ span {
   font-weight: 600;
 }
 
+.dominate-experience .dominate-location {
+  margin-top: 0;
+  margin-bottom: 14px;
+  color: #bdbdbd;
+}
+
+.dominate-experience .experience-role h3 span {
+  color: #bdbdbd;
+  font-weight: 500;
+}
+
+.dominate-experience .experience-dates {
+  color: var(--main-color);
+  margin: 2px 0 8px;
+}
+
+.dominate-experience .experience-duration::before {
+  content: "· ";
+}
+
+.dominate-experience .intern-role {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
 .timeline-item .timeline-content ul {
   margin: 8px 0 8px 0;
   padding-left: 18px;

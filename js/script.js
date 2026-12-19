@@ -42,6 +42,40 @@ window.onscroll = () => {
 
 
 };
+
+function formatExperienceDuration(startValue, endValue) {
+    const parseDate = (value) => {
+        const [year, month, day] = value.split("-").map(Number);
+        return new Date(Date.UTC(year, month - 1, day));
+    };
+
+    const start = parseDate(startValue);
+    const end = endValue ? parseDate(endValue) : new Date();
+
+    let months = (end.getUTCFullYear() - start.getUTCFullYear()) * 12
+        + end.getUTCMonth() - start.getUTCMonth() + 1;
+    months = Math.max(months, 1);
+
+    const years = Math.floor(months / 12);
+    const remainingMonths = months % 12;
+
+    if (years > 0) {
+        if (remainingMonths === 0) {
+            return `${years} yr${years === 1 ? "" : "s"}`;
+        }
+        return `${years} yr${years === 1 ? "" : "s"} ${remainingMonths} mo${remainingMonths === 1 ? "" : "s"}`;
+    }
+
+    return `${months} mo${months === 1 ? "" : "s"}`;
+}
+
+document.querySelectorAll(".experience-duration").forEach((duration) => {
+    duration.textContent = formatExperienceDuration(
+        duration.dataset.start,
+        duration.dataset.end
+    );
+});
+
 /*======================== scroll reveal =======================*/
 
 ScrollReveal({
