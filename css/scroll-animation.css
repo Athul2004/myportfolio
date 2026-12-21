@@ -1,0 +1,534 @@
+/* =========================================================
+   AI Smart Energy Guardian — Continuous Zig-Zag Canvas & Split Layout
+   ========================================================= */
+
+/* Fixed Full-Viewport Pure #000000 Studio Canvas */
+#hardware-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  background: #000000;
+}
+
+/* Smart Preloader Overlay */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 48%, #040911 0%, #000000 72%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+}
+
+#preloader.is-hidden {
+  opacity: 0;
+  transform: scale(1.025);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-brand {
+  position: relative;
+  width: min(620px, 88vw);
+  overflow: hidden;
+  --load-pct: 0%;
+}
+
+.preloader-stark-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.preloader-stark-base {
+  opacity: 0.14;
+  filter: grayscale(1);
+}
+
+.preloader-stark-fill {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--load-pct, 0%)) 0 0);
+  filter: drop-shadow(0 0 18px rgba(0, 238, 255, 0.18));
+  will-change: clip-path;
+}
+
+.preloader-scan-beam {
+  position: absolute;
+  top: 2%;
+  bottom: 40%;
+  left: calc(var(--load-pct, 0%) - 34px);
+  width: 68px;
+  background: linear-gradient(90deg, rgba(0, 238, 255, 0) 0%, rgba(0, 238, 255, 0.42) 48%, rgba(255, 255, 255, 0.92) 58%, rgba(0, 238, 255, 0.28) 72%, rgba(0, 238, 255, 0) 100%);
+  transform: skewX(-16deg);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.92;
+  filter: drop-shadow(0 0 12px rgba(0, 238, 255, 0.65));
+  will-change: left;
+}
+
+#preloader.is-hidden .preloader-scan-beam {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader-stark-fill {
+    clip-path: none;
+  }
+  .preloader-scan-beam {
+    display: none;
+  }
+}
+
+/* Top-Left Header Stark Embedded Engineer Mark */
+.header .logo {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.brand-stark-svg {
+  display: block;
+  height: 3.1rem;
+  width: auto;
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.header .logo:hover .brand-stark-svg {
+  filter: drop-shadow(0 0 10px rgba(0, 238, 255, 0.4));
+}
+
+/* Transparent Full-Bleed Sections Layered Over #hardware-canvas */
+.split-section {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8.5rem;
+  align-items: center;
+  min-height: 100vh;
+  padding: 9rem 5% 6rem;
+}
+
+.split-section--left > *:first-child {
+  grid-column: 1;
+}
+
+.split-section--right > *:first-child {
+  grid-column: 2;
+}
+
+.split-col {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Seamless Transparent Content Surfaces (No Background Tile Boxes) */
+.home-content,
+.about-content,
+.timeline-content,
+.services-box,
+.portfolio-box,
+.contact form {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 1.6rem;
+}
+
+.home-content,
+.about-content {
+  padding: 2rem 0;
+}
+
+.contact form {
+  margin: 0;
+  max-width: none;
+  padding: 0;
+}
+
+/* Compact Timeline Fit Inside 50% Split Column */
+.split-section .timeline {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.split-section .timeline .heading,
+.split-col .heading {
+  text-align: left;
+  margin-bottom: 2.8rem;
+  font-size: 3.6rem;
+}
+
+.split-section .timeline-item {
+  margin-bottom: 2.6rem;
+  padding-left: 4rem;
+}
+
+/* Scroll-Driven Timeline Dot Interconnect Line (#experience & #education) */
+.split-section .timeline-icon {
+  z-index: 2;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.split-section .timeline-icon.is-active {
+  transform: scale(1.12);
+  box-shadow: 0 0 14px rgba(0, 238, 255, 0.8);
+}
+
+.split-section .timeline-icon.dominate.is-active {
+  box-shadow: 0 0 14px rgba(0, 255, 102, 0.85);
+}
+
+.timeline-track {
+  position: absolute;
+  left: calc(1rem - 1px);
+  width: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.timeline-track-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: top center;
+  transform: scaleY(0);
+  background: linear-gradient(180deg, #0ef 0%, #38bdf8 100%);
+  transition: transform 0.12s linear;
+  will-change: transform;
+}
+
+.experience .timeline-track-fill {
+  background: linear-gradient(180deg, #00ff66 0%, #0ef 45%, #38bdf8 100%);
+}
+
+/* Compact Stacked Skills Inside Left Half (#services) */
+.split-section .services-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+}
+
+.split-section .services-container .services-box {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  text-align: left;
+  gap: 1.6rem;
+  padding: 1.2rem 0;
+}
+
+.split-section .services-box i {
+  font-size: 4.2rem;
+}
+
+.split-section .services-box h3 {
+  font-size: 2rem;
+  margin-bottom: 0.3rem;
+}
+
+.split-section .services-box p {
+  font-size: 1.35rem;
+  margin: 0;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.split-section .services-box .btn {
+  padding: 0.85rem 1.8rem;
+  font-size: 1.35rem;
+  white-space: nowrap;
+}
+
+/* Compact 2-Column Project Grid Inside Right Half (#project) */
+.split-section .portfolio-container {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.split-section .portfolio-container .portfolio-box {
+  box-shadow: none;
+}
+
+.split-section .portfolio-box img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.split-section .portfolio-box .portfolio-layer {
+  padding: 1.4rem 1.8rem;
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(8, 8, 9, 0.96));
+}
+
+.split-section .portfolio-layer h4 {
+  font-size: 1.65rem;
+  line-height: 1.2;
+}
+
+.split-section .portfolio-layer p {
+  font-size: 1.2rem;
+  line-height: 1.35;
+  margin: 0.5rem 0 0.9rem;
+}
+
+.split-section .portfolio-layer a {
+  width: 3.8rem;
+  height: 3.8rem;
+}
+
+.split-section .portfolio-layer a i {
+  font-size: 1.8rem;
+}
+
+.flagship-badge {
+  display: inline-block;
+  padding: 0.25rem 0.9rem;
+  margin-bottom: 0.5rem;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0ef;
+  background: #141416;
+  border: none;
+}
+
+/* Home Hero Iron Man Stark-HUD Model Callout (#home - Target-Locked to Box Bezel) */
+.home-product-callout {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity 0.18s ease-out;
+  will-change: transform, opacity;
+}
+
+.home-hud-svg {
+  position: absolute;
+  left: -30px;
+  top: -140px;
+  width: 400px;
+  height: 175px;
+  overflow: visible;
+}
+
+.hud-ring-outer {
+  transform-origin: 0 0;
+  animation: hudSpinCCW 12s linear infinite;
+}
+
+.hud-ring-inner {
+  transform-origin: 0 0;
+  animation: hudSpinCW 7s linear infinite;
+}
+
+.hud-ping {
+  transform-origin: 0 0;
+  animation: hudPing 2.4s cubic-bezier(0, 0.2, 0.4, 1) infinite;
+}
+
+.hud-beam-pulse {
+  animation: hudBeamRun 2.1s linear infinite;
+}
+
+.home-callout-copy {
+  position: absolute;
+  left: 68px;
+  bottom: 72px;
+  width: 282px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.home-callout-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #0ef;
+}
+
+.callout-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #0ef;
+  box-shadow: 0 0 10px rgba(0, 238, 255, 0.9);
+  animation: calloutPulse 1.8s ease-in-out infinite;
+}
+
+.home-callout-title {
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: #f8fafc;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.98);
+}
+
+.home-callout-title span {
+  color: #0ef;
+}
+
+@keyframes hudSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hudSpinCCW {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes hudPing {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.55);
+    opacity: 0;
+  }
+}
+
+@keyframes hudBeamRun {
+  from {
+    stroke-dashoffset: 426;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes calloutPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.78);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .callout-dot,
+  .hud-ring-outer,
+  .hud-ring-inner,
+  .hud-ping,
+  .hud-beam-pulse {
+    animation: none;
+  }
+}
+
+/* Matte Black Footer */
+.footer {
+  position: relative;
+  z-index: 2;
+  background: #000000 !important;
+  border-top: none !important;
+  padding: 2.4rem 5%;
+}
+
+/* Responsive Tablet & Mobile (<= 900px) */
+@media (max-width: 900px) {
+  .brand-stark-svg {
+    height: 2.2rem;
+  }
+
+  #hardware-canvas {
+    opacity: 0.32;
+  }
+
+  .split-section {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 9rem 5% 6rem;
+    min-height: 92vh;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.98);
+  }
+
+  .split-section--left > *:first-child,
+  .split-section--right > *:first-child {
+    grid-column: 1;
+  }
+
+  .split-section .timeline .heading,
+  .split-col .heading {
+    text-align: center;
+    font-size: 3.4rem;
+  }
+
+  .home-content,
+  .about-content {
+    padding: 1.2rem 0;
+  }
+
+  .home-product-callout {
+    position: static;
+    width: 100%;
+    height: auto;
+    transform: none !important;
+    grid-column: 1;
+    margin: 0.8rem auto 0;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(0, 238, 255, 0.35);
+    text-align: center;
+  }
+
+  .home-hud-svg {
+    display: none;
+  }
+
+  .home-callout-copy {
+    position: static;
+    width: 100%;
+    align-items: center;
+  }
+
+  .split-section .services-container .services-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .footer {
+    padding: 2.4rem 5%;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-stark-svg {
+    height: 1.85rem;
+  }
+
+  .split-section .portfolio-container {
+    grid-template-columns: 1fr;
+  }
+}

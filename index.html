@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Athul S</title>
     <link rel="icon" type="image/x-icon" href="image/about.png">
-    
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9VGJRZ7XBW"></script>
     <script>
@@ -16,21 +16,84 @@
       gtag('config', 'G-9VGJRZ7XBW');
     </script>
 
-    <!-- box icons -->
+    <!-- box icons & Stark geometric display font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="css/style.css">
-    
+    <link rel="stylesheet" href="css/scroll-animation.css">
 </head>
 <body>
 
+  <!-- Smart Preloader Overlay (Live Full-Load Stark Sweep) -->
+  <div id="preloader" aria-label="Loading Embedded Engineer showcase">
+    <div class="preloader-brand" id="preloader-brand">
+      <div class="preloader-scan-beam" aria-hidden="true"></div>
+      <svg class="preloader-stark-svg preloader-stark-base" viewBox="0 0 680 128" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="stark-blade-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="rgba(0, 238, 255, 0.25)" />
+            <stop offset="45%" stop-color="#e2e8f0" />
+            <stop offset="82%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#0ef" />
+          </linearGradient>
+          <linearGradient id="stark-text-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="52%" stop-color="#cbd5e1" />
+            <stop offset="100%" stop-color="#64748b" />
+          </linearGradient>
+          <linearGradient id="stark-reflect-alpha" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+            <stop offset="65%" stop-color="#ffffff" stop-opacity="0.06" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+          <mask id="stark-reflect-mask">
+            <rect x="0" y="64" width="680" height="64" fill="url(#stark-reflect-alpha)" />
+          </mask>
+          <g id="stark-preloader-group">
+            <path d="M 16 17 L 664 6 L 568 65 L 628 17 L 16 18.5 Z" fill="url(#stark-blade-grad)" />
+            <g transform="translate(292, 52) skewX(-14)">
+              <text x="0" y="0" text-anchor="middle" font-family="'Orbitron', 'Poppins', sans-serif" font-size="33" font-weight="800" letter-spacing="3.5" fill="url(#stark-text-grad)">EMBEDDED ENGINEER</text>
+            </g>
+          </g>
+        </defs>
+        <use href="#stark-preloader-group" />
+      </svg>
 
+      <svg class="preloader-stark-svg preloader-stark-fill" viewBox="0 0 680 128" fill="none" role="img" aria-label="Embedded Engineer">
+        <use href="#stark-preloader-group" />
+        <g mask="url(#stark-reflect-mask)">
+          <use href="#stark-preloader-group" transform="translate(0, 128) scale(1, -1)" />
+        </g>
+      </svg>
+    </div>
+  </div>
 
- <!-- Add this to your HTML where you want the background (usually right after body tag) -->
+  <!-- Fixed Full-Viewport 30fps Hardware Animation Canvas -->
+  <canvas id="hardware-canvas" aria-label="AI Smart Energy Guardian 30fps 3D hardware animation"></canvas>
 
-  <!-- Your existing header and content will go here -->
-  <!-- header design -->
+  <!-- Sticky Glass Header -->
   <header class="header">
-    <a href="#" class="logo">Portfolio</a>
+    <a href="#home" class="logo" aria-label="Embedded Engineer - Home">
+      <svg class="brand-stark-svg" viewBox="0 0 680 74" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="hdr-blade-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="rgba(0, 238, 255, 0.35)" />
+            <stop offset="65%" stop-color="#e2e8f0" />
+            <stop offset="100%" stop-color="#0ef" />
+          </linearGradient>
+          <linearGradient id="hdr-text-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="100%" stop-color="#cbd5e1" />
+          </linearGradient>
+        </defs>
+        <path d="M 16 17 L 664 6 L 568 65 L 628 17 L 16 18.5 Z" fill="url(#hdr-blade-grad)" />
+        <g transform="translate(292, 52) skewX(-14)">
+          <text x="0" y="0" text-anchor="middle" font-family="'Orbitron', 'Poppins', sans-serif" font-size="33" font-weight="800" letter-spacing="3.5" fill="url(#hdr-text-grad)">EMBEDDED ENGINEER</text>
+        </g>
+      </svg>
+    </a>
 
     <i class='bx bx-menu' id="menu-icon"></i>
 
@@ -45,505 +108,439 @@
     </nav>
   </header>
 
-  <!-- home section design -->
-  <section class="home" id="home">
+  <!-- 01: Home (Content Left | 3D Product Right) -->
+  <section class="home split-section split-section--left" id="home">
     <div class="home-content">
       <h3>Hello, It's Me</h3>
       <h1>Athul S</h1>
       <h3>And I'm a <span class="multiple-text"></span></h3>
-      <p> Experienced in designing and developing end-to-end embedded systems and integrated products — from 
-        concept and hardware interfacing to firmware development, real-time sensor integration, 
-        communication protocols, edge intelligence, cloud connectivity, testing, and final product
-         deployment — using 8-bit, 16-bit, and 32-bit AVR and ARM Cortex microcontrollers through bare-metal programming. </p>
+      <p>I design and develop embedded systems from concept to deployment, specializing in firmware development, multilayer PCB design, Embedded Linux, and IoT connectivity. My experience spans microcontrollers, custom hardware, wireless communication, and intelligent automation, bringing hardware and software together to build reliable, scalable products.</p>
       <div class="social-media">
-        <a href="tel:+919188127331"><i class='bx bx-phone'></i></a>
         <a href="https://github.com/Athul2004"><i class='bx bxl-github'></i></a>
         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=athuls.eng@gmail.com" target="_blank"><i class='bx bxl-gmail'></i></a>
+        <a href="https://www.instagram.com/athul___s____/"><i class='bx bxl-instagram'></i></a>
         <a href="https://www.linkedin.com/in/athul-s-1638a1227/"><i class='bx bxl-linkedin'></i></a>
+      </div>
+      <a href="https://drive.google.com/file/d/12tQnzI51aMl9lmKqwl1_zZYOsi6dMW_v/view?usp=sharing" class="btn">Download CV</a>
+    </div>
 
-      
+    <div class="home-product-callout" id="home-product-callout" aria-label="AI Smart Energy Guardian highlight">
+      <svg class="home-hud-svg" viewBox="-30 -140 400 175" fill="none" aria-hidden="true">
+        <defs>
+          <filter id="hud-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="2.2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
 
-    <div class="home-img">
-      <img src="image/athuls.png" alt="">
+        <!-- Iron Man / JARVIS Target Lock Reticle at (0,0) -->
+        <g class="hud-reticle" filter="url(#hud-glow)">
+          <circle class="hud-ping" cx="0" cy="0" r="9" stroke="#0ef" stroke-width="1.2" />
+          <circle class="hud-ring-outer" cx="0" cy="0" r="16" stroke="#0ef" stroke-width="1.4" stroke-dasharray="18 15.5" />
+          <circle class="hud-ring-inner" cx="0" cy="0" r="9.5" stroke="rgba(0, 238, 255, 0.8)" stroke-width="1.1" stroke-dasharray="5 5" />
+          <path d="M-23 0 H-18 M18 0 H23 M0 -23 V-18 M0 18 V23" stroke="rgba(0, 238, 255, 0.65)" stroke-width="1.2" />
+          <circle cx="0" cy="0" r="3" fill="#0ef" />
+        </g>
+
+        <!-- Angular 45-deg Stark HUD Elbow Beam -->
+        <path d="M12 -12 L64 -64 L348 -64" stroke="rgba(0, 238, 255, 0.45)" stroke-width="1.3" />
+        <path class="hud-beam-pulse" d="M12 -12 L64 -64 L348 -64" stroke="#0ef" stroke-width="2.2" stroke-dasharray="36 390" filter="url(#hud-glow)" />
+        <path d="M68 -59 L210 -59" stroke="rgba(0, 238, 255, 0.25)" stroke-width="1" />
+        <path d="M348 -64 L348 -73" stroke="#0ef" stroke-width="1.4" />
+        <rect x="61.5" y="-66.5" width="5" height="5" transform="rotate(45 64 -64)" fill="#0ef" />
+        <rect x="346" y="-66" width="4" height="4" fill="#0ef" />
+      </svg>
+
+      <div class="home-callout-copy">
+        <span class="home-callout-tag"><span class="callout-dot" aria-hidden="true"></span>MARK-I // 1-NODE EDGE METER</span>
+        <p class="home-callout-title">World&rsquo;s First <span>Appliance-Level</span> Monitoring Energy Meter from <span>1 Node</span></p>
+      </div>
     </div>
   </section>
 
-  <!-- about section design -->
-  <section class="about" id="about">
-    <div class="about-img">
-      <img src="image/about.png" alt="">
-    </div>
-
+  <!-- 02: About (3D Product Left | Content Right) -->
+  <section class="about split-section split-section--right" id="about">
     <div class="about-content">
       <h2 class="heading">About <span>Me</span></h2>
-      <p>I recently completed my B.Tech in Electronics and Communication Engineering from College of Engineering Chengannur, 
-        with a specialization in embedded systems, IoT, and microcontroller-based design.
-         Experienced in designing and developing end-to-end embedded systems and integrated products — 
-         from hardware design and circuit development to firmware engineering, real-time sensor integration, 
-         communication protocols, edge intelligence, cloud connectivity, testing, and final product deployment — using 8-bit, 16-bit,
-          and 32-bit AVR and ARM Cortex microcontrollers through bare-metal programming. Demonstrated expertise in integrating Edge AI into embedded 
-          platforms to build intelligent, low-power solutions for smart energy management and industrial automation. Passionate about developing 
-          innovative embedded technologies and contributing technical expertise toward next-generation intelligent and connected device ecosystems.
-      </p>
+      <p>I'm an Embedded Systems Engineer with 1.5 years of hands-on experience in embedded hardware, firmware, and IoT product development. I hold a B.Tech in Electronics and Communication Engineering from the College of Engineering Chengannur.</p>
+      <p>Currently, I work at Dominate Ecoventures Pvt. Ltd., developing proprietary smart home automation products, including Zigbee gateways, scene switches, and custom embedded platforms. My expertise spans multilayer PCB design, SBC carrier board development, bare-metal programming, Embedded Linux customization, and wireless communication.</p>
+      <p>My technical interests extend to Edge AI, digital signal processing, intelligent energy monitoring, and industrial automation. I enjoy solving complex engineering challenges and taking products from initial architecture and prototyping through hardware validation, firmware integration, and deployment.</p>
     </div>
   </section>
-</div>
 
-<!-- Add these scripts at the end of your body -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+  <!-- 03: Experience (Content Left | 3D Product Right) -->
+  <section class="experience split-section split-section--left" id="experience">
+    <div class="timeline">
+      <h1 class="heading">Experience</h1>
 
+      <div class="timeline-item">
+        <div class="timeline-icon dominate"></div>
+        <div class="timeline-content">
+          <img src="image/dom.jpg" alt="Dominate Logo" class="timeline-logo">
+          <h2>August 2026 – Present</h2>
+          <h3>Embedded Systems Engineer</h3>
 
+          <p><strong>Overview:</strong></p>
+          <ul>
+            <li>Support the Research and Development team in designing, developing, and testing
+embedded hardware and firmware for home automation and IoT products.</li>
+            <li>Program and configure microcontrollers.</li>
+            <li>Interface sensors, communication modules, and other electronic components.</li>
+            <li>Develop, assemble, and test product prototypes.</li>
+            <li>Evaluate new technologies, components, and development methods.</li>
+            <li>Identify and resolve hardware and firmware issues.</li>
+            <li>Conduct product testing, validation, and performance evaluation.</li>
+            <li>Coordinate with software, automation, and product development teams.</li>
+            <li>Prepare and maintain technical documentation related to product development and testing.</li>
+          </ul>
+        </div>
+      </div>
 
-<!-- Experience Section -->
+      <div class="timeline-item">
+        <div class="timeline-icon entri"></div>
+        <div class="timeline-content">
+          <img src="image/entri.png" alt="Entri Elevate Logo" class="timeline-logo">
+          <h2>August 2025 – July 2026</h2>
+          <h3>Embedded System Trainee</h3>
+          <p><strong>Certification:</strong> Certified by Illinois Institute of Technology</p>
 
-    <!-- Mini Project: Smart Energy Guardian using IoT -->
+          <p><strong>Overview:</strong></p>
+          <ul>
+            <li>Master Embedded C programming, firmware development, and RTOS integration.</li>
+            <li>Develop drivers and optimize firmware across seven industry-leading microcontrollers.</li>
+            <li>Design and debug real-time, low-power, and AI-integrated embedded systems.</li>
+            <li>Gain hands-on experience through real-world, job-oriented projects.</li>
+          </ul>
 
-<section class="experience" id="experience">
-  <div class="timeline">
-    <h1 class="heading">Experience</h1>
+          <div class="ext-links">
+            <p>
+              <a class="ext-link" href="https://github.com/Athul2004/EMBEDDED_SYSTEM" target="_blank" rel="noopener noreferrer" title="GitHub Repository">
+                <i class="bx bxl-github"></i>
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
 
-<div class="timeline-item dominate-experience">
-  <div class="timeline-icon dominate"></div>
-  <div class="timeline-content">
-    <img src="image/dom.jpg" alt="Dominate Logo" class="timeline-logo">
-    <h2>Dominate Ecoventures Pvt. Ltd.</h2>
-    <p class="dominate-location">Ernakulam, Kerala, India</p>
+      <div class="timeline-item">
+        <div class="timeline-icon exp"></div>
+        <div class="timeline-content">
+          <img src="image/smec.png" alt="SMEC Labs Logo" class="timeline-logo">
+          <h2>Jun 2025 – Jul 2025</h2>
+          <h3>VLSI Design Intern — SMEC LABS</h3>
 
-    <div class="experience-role">
-      <h3>Embedded Systems Engineer <span>· Full-time</span></h3>
-      <p class="experience-dates">
-        <time datetime="2026-04-01">April 2026</time> – Present
-        <span class="experience-duration" data-start="2026-04-01" data-end=""></span>
-      </p>
+          <p class="brief">
+            During this internship I focused on RTL design and simulation of essential digital-logic components using VHDL. Projects demonstrate both structural and behavioral modelling plus testbench-based functional verification.
+          </p>
 
-      <p><strong>Overview:</strong></p>
-      <ul>
-        <li>End-to-end embedded hardware and firmware engineering.</li>
-        <li>Proprietary smart home hub and gateway development.</li>
-        <li>Complex high-speed multilayer PCB design (up to 6 layers).</li>
-        <li>SBC carrier board design and engineering.</li>
-        <li>Embedded Linux, BSP/SDK and kernel customization.</li>
-        <li>Device tree and MIPI-DSI display integration.</li>
-        <li>Custom Linux OS image development and deployment.</li>
-        <li>Zigbee mesh networking and TI/Silicon Labs coordinator integration.</li>
-        <li>Docker-based IoT infrastructure deployment.</li>
-        <li>SoC-based security camera reverse engineering.</li>
-        <li>Technical team leadership and stakeholder coordination.</li>
-        <li>System-level debugging, product testing and validation.</li>
-      </ul>
+          <div class="section-block">
+            <div class="two-col">
+              <ul>
+                <li><strong>Adders:</strong> Half Adder, Full Adder, ALU</li>
+                <li><strong>Multiplexers &amp; Logic:</strong> MUX, NOT, AND, NAND, OR</li>
+                <li><strong>Flip-Flops:</strong> D, JK, SR, T</li>
+              </ul>
+
+              <ul>
+                <li><strong>Counters:</strong> 2-bit (D FF), Johnson, Ring</li>
+                <li><strong>Shift Registers:</strong> Bidirectional, SISO, PIPO</li>
+                <li><strong>Encoders:</strong> Priority / basic encoder</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <p>
+              Each module includes a VHDL testbench verifying correctness under multiple stimulus vectors. Simulations were executed in ModelSim to validate functional behaviour and waveforms.
+            </p>
+          </div>
+
+          <div class="section-block">
+            <p><strong>Languages / Tools:</strong> VHDL, ModelSim (Mentor), basic waveform analysis</p>
+          </div>
+
+          <div class="ext-links">
+            <p>
+              <a class="ext-link" href="https://github.com/Athul2004/VLSI_INTERNSHIP" target="_blank" rel="noopener noreferrer" title="GitHub Repository">
+                <i class="bx bxl-github"></i>
+              </a>
+            </p>
+            <p>
+              <a class="ext-link cert" href="https://drive.google.com/file/d/15KdN-LtnzkQiWnrRB9zp3N7y4kh0c4Il/view?usp=sharing" target="_blank" rel="noopener noreferrer" title="Certificate">
+                <i class="bx bx-certification"></i>
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="experience-role intern-role">
-      <h3>Embedded Systems Intern <span>· Internship</span></h3>
-      <p class="experience-dates">
-        <time datetime="2026-01-01">January 2026</time> – <time datetime="2026-03-31">March 2026</time>
-        <span class="experience-duration" data-start="2026-01-01" data-end="2026-03-31"></span>
-      </p>
+  <!-- 04: Education (3D Product Left | Content Right) -->
+  <section class="education split-section split-section--right" id="education">
+    <div class="timeline">
+      <h1 class="heading">Education</h1>
 
-      <p><strong>Overview:</strong></p>
-      <ul>
-        <li>Smart home hub architecture and system integration training.</li>
-        <li>Custom Zigbee gateway development.</li>
-        <li>Embedded C and microcontroller programming.</li>
-        <li>Embedded Linux and SBC configuration.</li>
-        <li>Zigbee coordinator configuration and mesh networking.</li>
-        <li>Smart home device integration and testing.</li>
-        <li>PCB prototyping and hardware debugging.</li>
-        <li>Technical documentation and product validation.</li>
-      </ul>
-    </div>
-  </div>
-</div>
-
-    
-<div class="timeline-item"> 
-  <div class="timeline-icon entri"></div>
-  <div class="timeline-content">
-    <img src="image/entri.png" alt="Entri Elevate Logo" class="timeline-logo">
-    <h2>August 2025 – March 2026</h2>
-    <h3>Embedded System Trainee</h3>
-    <p><strong>Certification:</strong> Certified by Illinois Institute of Technology</p>
-
-    <p><strong>Overview:</strong></p>
-    <ul>
-      <li>Master Embedded C programming, firmware development, and RTOS integration.</li>
-      <li>Develop drivers and optimize firmware across seven industry-leading microcontrollers.</li>
-      <li>Design and debug real-time, low-power, and AI-integrated embedded systems.</li>
-      <li>Gain hands-on experience through real-world, job-oriented projects.</li>
-    </ul>
-
-    <div class="ext-links">
+      <div class="timeline-item">
+        <div class="timeline-icon cec"></div>
+        <div class="timeline-content">
+          <img src="image/cec.png" alt="CEC Logo" class="timeline-logo">
+          <h2>2022 – 2026</h2>
+          <h3>Electronics and Communication Engineering</h3>
+          <p><strong>College:</strong> College of Engineering Chengannur</p>
+          <p><strong>University:</strong> APJ Abdul Kalam Technological University</p>
           <p>
-          <a class="ext-link" href="https://github.com/Athul2004/EMBEDDED_SYSTEM" target="_blank" rel="noopener noreferrer" title="GitHub Repository">
-            <i class="bx bxl-github"></i>
-            
-          </a>
+            <strong>Degree Focus:</strong> Core ECE syllabus covers analog &amp; digital circuits, microprocessors, communication systems, VLSI, embedded systems, and signal processing.
+          </p>
+          <ul>
+            <li>IEEE Student Member <a href="mailto:athul2004@ieee.org">athul2004@ieee.org</a></li>
+            <li>College Email: <a href="mailto:chn22eca365@ceconline.edu">chn22eca365@ceconline.edu</a></li>
+          </ul>
+          <p>
+            <strong>About CEC:</strong> College of Engineering Chengannur is a premier institution in Kerala, known for its academic excellence, vibrant student community, and strong focus on innovation and research in engineering.
           </p>
         </div>
-  </div>
-</div>
+      </div>
 
+      <div class="timeline-item">
+        <div class="timeline-icon gtec"></div>
+        <div class="timeline-content">
+          <img src="image/gtec.png" alt="G-Tec Logo" class="timeline-logo">
+          <h2>Jul 2022 – Oct 2022</h2>
+          <h3>Programming Certificate — C, C++, Python</h3>
+          <p>G‑Tec Computer Education</p>
+          <p><strong>Program Focus:</strong> Core programming concepts including procedural programming in C, object‑oriented basics in C++, and practical Python scripting for automation and data handling.</p>
+          <ul>
+            <li>Hands‑on projects: console applications, basic data structures, and Python automation scripts</li>
+            <li>Key skills: algorithmic problem solving, debugging, version control basics</li>
+          </ul>
+          <p><strong>About G‑Tec:</strong> A practical training centre focused on industry‑oriented programming courses and project work to prepare students for internships and real‑world tasks.</p>
 
-    <div class="timeline-item">
-      <div class="timeline-icon exp"></div>
+          <p>
+            <a class="ext-link" href="https://drive.google.com/file/d/1UVpJQk7NPWwzFhCBnBip4-io--fFNKcC/view?usp=drive_link" target="_blank" rel="noopener noreferrer" title="Certificate">
+              <i class="bx bx-certification"></i>
+            </a>
 
-      <div class="timeline-content">
-        <img src="image/smec.png" alt="SMEC Labs Logo" class="timeline-logo">
-        <h2>Jun 2025 – Jul 2025</h2>
-        <h3>VLSI Design Intern — SMEC LABS</h3>
+            <a class="ext-link cert" href="https://drive.google.com/file/d/1ZQrIbPhfcTKvPBPdtA3atZSVCCWEGR2v/view?usp=drive_link" target="_blank" rel="noopener noreferrer" title="Certificate">
+              <i class="bx bx-certification"></i>
+            </a>
+          </p>
+        </div>
+      </div>
 
-        <p class="brief">
-          During this internship I focused on RTL design and simulation of essential digital-logic components using VHDL. Projects demonstrate both structural and behavioral modelling plus testbench-based functional verification.
-        </p>
+      <div class="timeline-item">
+        <div class="timeline-icon"></div>
+        <div class="timeline-content">
+          <img src="image/m.png" alt="Metropolitan Logo" class="timeline-logo">
+          <h2>2020 – 2022</h2>
+          <h3>Higher Secondary (Bio-Science)</h3>
+          <p>Metropolitan HSS, Puthencavu</p>
+        </div>
+      </div>
 
-        <div class="section-block">
-          
+      <div class="timeline-item">
+        <div class="timeline-icon"></div>
+        <div class="timeline-content">
+          <img src="image/svhss.png" alt="SVHSS Logo" class="timeline-logo">
+          <h2>2020</h2>
+          <h3>SSLC</h3>
+          <p>SVHSS Pandanadu</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <div class="two-col">
-            <ul>
-              <li><strong>Adders:</strong> Half Adder, Full Adder, ALU</li>
-              <li><strong>Multiplexers & Logic:</strong> MUX, NOT, AND, NAND, OR</li>
-              <li><strong>Flip-Flops:</strong> D, JK, SR, T</li>
-            </ul>
+  <!-- 05: Skills (Content Left | 3D Product Right) -->
+  <section class="services split-section split-section--left" id="services">
+    <div class="split-col">
+      <h2 class="heading">MY <span>Skills</span></h2>
 
-            <ul>
-              <li><strong>Counters:</strong> 2-bit (D FF), Johnson, Ring</li>
-              <li><strong>Shift Registers:</strong> Bidirectional, SISO, PIPO</li>
-              <li><strong>Encoders:</strong> Priority / basic encoder</li>
-            </ul>
+      <div class="services-container">
+        <div class="services-box">
+          <i class="bx bx-chip"></i>
+          <div>
+            <h3>VLSI</h3>
+            <p>VLSI (Very Large Scale Integration) is the process of integrating thousands to millions of transistors onto a single semiconductor chip to create complex electronic circuits.</p>
+          </div>
+          <a href="https://emskills.netlify.app" class="btn">Read More</a>
+        </div>
+
+        <div class="services-box">
+          <i class="bx bx-microchip"></i>
+          <div>
+            <h3>EMBEDDED</h3>
+            <p> Embedded systems are specialized computer systems designed to perform dedicated functions within larger mechanical or electrical systems, often with real-time computing constraints.</p>
+          </div>
+          <a href="https://skillsathul.netlify.app" class="btn">Read More</a>
+        </div>
+
+        <div class="services-box">
+          <i class='bx bx-certification'></i>
+          <div>
+            <h3>Certifications</h3>
+            <p> My certifications attest to my expertise and to see examples of my work and learn more about how I can contribute to your next project.</p>
+          </div>
+          <a href="https://certificate-athul.netlify.app" class="btn">Read More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06: Latest Works (3D Product Left | Content Right) -->
+  <section class="portfolio split-section split-section--right" id="project">
+    <div class="split-col">
+      <h2 class="heading">Latest <span>Works</span></h2>
+
+      <div class="portfolio-container">
+        <div class="portfolio-box">
+          <img src="image/tele.png" alt="STM32 Baremetal Data Acquisition and Telemetry System">
+          <div class="portfolio-layer">
+            <h4>STM32 Baremetal Data Acquisition &amp; Telemetry System</h4>
+            <p> Bare metal &bull; Custom RTOS &bull; DSP Signal Processing &bull; SPI Telemetry &bull; ESP32 MQTT Gateway &bull; Real-Time Node-RED Dashboard </p>
+            <a href="https://github.com/Athul2004/stm32-baremetal-data-acquisition-telemetry-system"><i class='bx bx-link-external'></i></a>
           </div>
         </div>
 
-        <div class="section-block">
-          
-          <p>
-            Each module includes a VHDL testbench verifying correctness under multiple stimulus vectors. Simulations were executed in ModelSim to validate functional behaviour and waveforms.
-          </p>
+        <div class="portfolio-box">
+          <img src="image/ai_main.png" alt="AI Smart Energy Guardian">
+          <div class="portfolio-layer">
+            <span class="flagship-badge">Flagship Product</span>
+            <h4>AI Smart Energy Guardian</h4>
+            <p>Advanced AI-powered energy monitoring and appliance-level analytics system.</p>
+            <a href="#home" title="Back to 3D Showcase"><i class='bx bx-up-arrow-alt'></i></a>
+          </div>
         </div>
 
-        <div class="section-block">
-          
-          <p><strong>Languages / Tools:</strong> VHDL, ModelSim (Mentor), basic waveform analysis</p>
+        <div class="portfolio-box">
+          <img src="image/stm32_mini_project.png" alt="STM32 Project">
+          <div class="portfolio-layer">
+            <h4>STM32 Project</h4>
+            <p> high-precision Energy Data Acquisition and Monitoring System built on the STM32F446RE (ARM Cortex-M4) microcontroller. </p>
+            <a href="https://github.com/Athul2004/Energy_data_acquisition_with_custom_dsp"><i class='bx bx-link-external'></i></a>
+          </div>
         </div>
 
-        <div class="ext-links">
-          <p>
-          <a class="ext-link" href="https://github.com/Athul2004/VLSI_INTERNSHIP" target="_blank" rel="noopener noreferrer" title="GitHub Repository">
-            <i class="bx bxl-github"></i>
-            
-          </a>
-</p>
-<p>
-          <a class="ext-link cert" href="https://drive.google.com/file/d/15KdN-LtnzkQiWnrRB9zp3N7y4kh0c4Il/view?usp=sharing" target="_blank" rel="noopener noreferrer" title="Certificate">
-            <i class="bx bx-certification"></i>
-            
-          </a>
-          </p>
+        <div class="portfolio-box">
+          <img src="image/avr.png" alt="AVR 8 BIT">
+          <div class="portfolio-layer">
+            <h4>AVR 8 BIT</h4>
+            <p> Building a full set of ATmega328P bare-metal projects </p>
+            <a href="https://github.com/Athul2004/AVR-ATmega-328p"><i class='bx bx-link-external'></i></a>
+          </div>
+        </div>
+
+        <div class="portfolio-box">
+          <img src="image/emb.png" alt="EMBEDDED SYSTEM">
+          <div class="portfolio-layer">
+            <h4>EMBEDDED SYSTEM</h4>
+            <p> Embedded System Software Engineering</p>
+            <a href="https://github.com/Athul2004/EMBEDDED_SYSTEM"><i class='bx bx-link-external'></i></a>
+          </div>
+        </div>
+
+        <div class="portfolio-box">
+          <img src="image/V1.png" alt="VLSI Design Internship">
+          <div class="portfolio-layer">
+            <h4>INTERNSHIP</h4>
+            <p> VLSI Design Internship</p>
+            <a href="https://github.com/Athul2004/VLSI_INTERNSHIP?tab=readme-ov-file#readme"><i class='bx bx-link-external'></i></a>
+          </div>
+        </div>
+
+        <div class="portfolio-box">
+          <img src="image/s.png" alt="Smart Energy Guardian Using IoT">
+          <div class="portfolio-layer">
+            <h4>Mini Project</h4>
+            <p> SMART ENERGY GUARDIAN USING IOT</p>
+            <a href="https://github.com/Athul2004/Smart_Energy_Guardian_Using_Iot?tab=readme-ov-file"><i class='bx bx-link-external'></i></a>
+          </div>
+        </div>
+
+        <div class="portfolio-box">
+          <img src="image/d.png" alt="Circuit Design">
+          <div class="portfolio-layer">
+            <h4>CIRCUIT DESIGN</h4>
+            <p> LCD,AC,AIC.Pls try desktop</p>
+            <a href="https://tinkercadcircuit.vercel.app"><i class='bx bx-link-external'></i></a>
+          </div>
+        </div>
+
+        <div class="portfolio-box">
+          <img src="image/r.png" alt="Raspberry Pi Pico Burglar Alarm">
+          <div class="portfolio-layer">
+            <h4>RASPBERRY PI PICO</h4>
+            <p> Burglar alarm using Rsapberry pi pico </p>
+            <a href="https://github.com/Athul2004/Burglar--alarm"><i class='bx bx-link-external'></i></a>
+          </div>
         </div>
       </div>
     </div>
-</section>
+  </section>
 
-<!-- Education Section -->
-<section class="education" id="education">
-  <div class="timeline">
-    <h1 class="heading">Education</h1>
+  <!-- 07: Contact (Content Left | 3D Product Right) -->
+  <section class="contact split-section split-section--left" id="contact">
+    <div class="split-col">
+      <h2 class="heading">Contact <span>Me!</span></h2>
 
-    <div class="timeline-item">
-      <div class="timeline-icon cec"></div>
-      <div class="timeline-content">
-        <img src="image/cec.png" alt="CEC Logo" class="timeline-logo">
-        <h2>2022 – 2026</h2>
-        <h3>Electronics and Communication Engineering</h3>
-        <p><strong></strong>College:</strong> College of Engineering Chengannur</p>
-        <p><strong>University:</strong> APJ Abdul Kalam Technological University</p>
-        <p>
-          <strong>Degree Focus:</strong> Core ECE syllabus covers analog & digital circuits, microprocessors, communication systems, VLSI, embedded systems, and signal processing.
-        </p>
-        <ul>
-          <li>IEEE Student Member <a href="mailto:athul2004@ieee.org">athul2004@ieee.org</a></li>
-          <li>College Email: <a href="mailto:chn22eca365@ceconline.edu">chn22eca365@ceconline.edu</a></li>
-        </ul>
-        <p>
-          <strong>About CEC:</strong> College of Engineering Chengannur is a premier institution in Kerala, known for its academic excellence, vibrant student community, and strong focus on innovation and research in engineering.
-        </p>
-      </div>
-    </div>
-
-
-
-
-
-    <!-- ...existing code... -->
-            <div class="timeline-item">
-              <div class="timeline-icon gtec"></div>
-              <div class="timeline-content">
-                <img src="image/gtec.png" alt="G-Tec Logo" class="timeline-logo">
-                <h2>Jul 2022 – Oct 2022</h2>
-                <h3>Programming Certificate — C, C++, Python</h3>
-                <p>G‑Tec Computer Education</p>
-                <p><strong>Program Focus:</strong> Core programming concepts including procedural programming in C, object‑oriented basics in C++, and practical Python scripting for automation and data handling.</p>
-                <ul>
-                  <li>Hands‑on projects: console applications, basic data structures, and Python automation scripts</li>
-                  <li>Key skills: algorithmic problem solving, debugging, version control basics</li>
-                </ul>
-                <p><strong>About G‑Tec:</strong> A practical training centre focused on industry‑oriented programming courses and project work to prepare students for internships and real‑world tasks.</p>
-    
-                <!-- Certificate link: replace href with your actual certificate URL -->
-                 <p>
-                           
-          <a class="ext-link" href="https://drive.google.com/file/d/1UVpJQk7NPWwzFhCBnBip4-io--fFNKcC/view?usp=drive_link" target="_blank" rel="noopener noreferrer" title="Certificate">
-            <i class="bx bx-certification"></i>
-            
-          </a>
-
-          <a class="ext-link cert" href="https://drive.google.com/file/d/1ZQrIbPhfcTKvPBPdtA3atZSVCCWEGR2v/view?usp=drive_link" target="_blank" rel="noopener noreferrer" title="Certificate">
-            <i class="bx bx-certification"></i>
-           
-          </a>
-          
-  
-              </div>
-            </div>
-    <!-- ...existing code... -->
-
-    <div class="timeline-item">
-      <div class="timeline-icon"></div>
-      <div class="timeline-content">
-        <img src="image/m.png" alt="Metropolitan Logo" class="timeline-logo">
-        <h2>2020 – 2022</h2>
-        <h3>Higher Secondary (Bio-Science)</h3>
-        <p>Metropolitan HSS, Puthencavu</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <div class="timeline-icon"></div>
-      <div class="timeline-content">
-        <img src="image/svhss.png" alt="SVHSS Logo" class="timeline-logo">
-        <h2>2020</h2>
-        <h3>SSLC</h3>
-        <p>SVHSS Pandanadu</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-    <!-- Service -->
-<section class="services" id="services">
-        <h2 class="heading">MY <span>Skills</span></h2>
-
-    <div class="services-container">
-        <div class="services-box">
-            <i class="bx bx-chip"></i>
-            <h3>VLSI</h3>
-            <p>VLSI (Very Large Scale Integration) is the process of integrating thousands to millions of transistors onto a single semiconductor chip to create complex electronic circuits.</p>
-            <a href="https://emskills.netlify.app" class="btn">Read More</a>
-        </div>
-
-    
-        <div class="services-box">
-        <i class="bx bx-microchip"></i>
-            <h3>EMBEDDED</h3>
-            <p> Embedded systems are specialized computer systems designed to perform dedicated functions within larger mechanical or electrical systems, often with real-time computing constraints.</p>
-            <a href="https://skillsathul.netlify.app" class="btn">Read More</a>
-        </div>
-    
-
-    
-        <div class="services-box">
-            <i class='bx bx-certification' ></i>
-            <h3>Certifications</h3>
-            <p> My certifications attest to my expertise and to see examples of my work and learn more about how I can contribute to your next project.</p>
-            <a href="https://certificate-athul.netlify.app" class="btn">Read More</a>
-        </div>
-    </section>
-
-</section>
-
-
-
-    <!-- project -->
-    <section class="portfolio" id="project">
-        <h2 class="heading">Latest <span>Works</span></h2>
-
-        <div class="portfolio-container">
-
-
-            <div class="portfolio-box">
-                <img src="image/tele.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>STM32 Baremetal Data Acquisition & Telemetry System</h4>
-                    <p> Bare metal • Custom RTOS • DSP Signal Processing • SPI Telemetry • ESP32 MQTT Gateway • Real-Time Node-RED Dashboard </p>
-                    <a href="https://github.com/Athul2004/stm32-baremetal-data-acquisition-telemetry-system"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-
-<div class="portfolio-box">
-    <img src="image/ai_main.png" alt="AI Smart Energy Guardian">
-
-    <div class="portfolio-layer">
-        <h4>AI Smart Energy Guardian</h4>
-
-        <p>
-            Advanced AI-powered energy monitoring and appliance-level analytics system.
-            Project details and live demo coming soon.
-        </p>
-
-        <a href="#" onclick="openComingSoon()">
-            <i class='bx bx-link-external'></i>
-        </a>
-    </div>
-</div>
-
-<script>
-function openComingSoon() {
-    document.body.innerHTML = `
-        <div style="
-            margin:0;
-            height:100vh;
-            display:flex;
-            flex-direction:column;
-            justify-content:center;
-            align-items:center;
-            background:#0f172a;
-            color:white;
-            font-family:Arial,sans-serif;
-            text-align:center;
-        ">
-            <h1 style="font-size:60px; margin-bottom:10px;">
-                Coming Soon
-            </h1>
-
-            <p style="opacity:0.7; font-size:18px;">
-                AI Smart Energy Guardian project page is under construction.
-            </p>
-        </div>
-    `;
-}
-</script>
-
-
-            <div class="portfolio-box">
-                <img src="image/stm32_mini_project.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>STM32 Project</h4>
-                    <p> high-precision Energy Data Acquisition and Monitoring System built on the STM32F446RE (ARM Cortex-M4) microcontroller. </p>
-                    <a href="https://github.com/Athul2004/Energy_data_acquisition_with_custom_dsp"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-
-            <div class="portfolio-box">
-                <img src="image/avr.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>AVR 8 BIT</h4>
-                    <p> Building a full set of ATmega328P bare-metal projects </p>
-                    <a href="https://github.com/Athul2004/AVR-ATmega-328p"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-
-
-            <div class="portfolio-box">
-                <img src="image/emb.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>EMBEDDED SYSTEM</h4>
-                    <p> Embedded System Software Engineering</p>
-                    <a href="https://github.com/Athul2004/EMBEDDED_SYSTEM"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-
-            <div class="portfolio-box">
-                <img src="image/V1.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>INTERNSHIP</h4>
-                    <p> VLSI Design Internship</p>
-                    <a href="https://github.com/Athul2004/VLSI_INTERNSHIP?tab=readme-ov-file#readme"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-            <div class="portfolio-box">
-                <img src="image/s.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Mini Project</h4>
-                    <p> SMART ENERGY GUARDIAN USING IOT</p>
-                    <a href="https://github.com/Athul2004/Smart_Energy_Guardian_Using_Iot?tab=readme-ov-file"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-
-            <div class="portfolio-box">
-                <img src="image/d.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>CIRCUIT DESIGN</h4>
-                    <p> LCD,AC,AIC.Pls try desktop</p>
-                    <a href="https://tinkercadcircuit.vercel.app"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-
-            <div class="portfolio-box">
-                <img src="image/r.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>RASPBERRY PI PICO</h4>
-                    <p> Burglar alarm using Rsapberry pi pico </p>
-                    <a href="https://github.com/Athul2004/Burglar--alarm"><i class='bx bx-link-external'></i></a>
-                </div>
-            </div>
-
-
-        </div>
-    </section> 
-<!-- contact section design -->
-<section class="contact" id="contact">
-    <h2 class="heading">Contact <span>Me!</span></h2>
-
-    <form action="https://api.web3forms.com/submit" method="POST">
+      <form action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="12fc2016-6db9-4bfb-8e41-d0db0b075f12">
-        
+
         <div class="input-box">
-            <input type="text" name="name" placeholder="Your Name" required>
+          <input type="text" name="name" placeholder="Your Name" required>
         </div>
-        
+
         <div class="input-box">
-            <input type="email" name="email" placeholder="Your Email" required>
+          <input type="email" name="email" placeholder="Your Email" required>
         </div>
 
         <textarea name="message" cols="30" rows="10" placeholder="Your Message" required></textarea>
 
         <input type="submit" value="Send Message" class="btn">
-    </form>
-</section>
-    <!-- ...existing code... -->
-    <footer class="footer">
-        <div class="footer-text">
-            <p>Copyright &copy; 2025 by athul | All Right Reserved.</p>
-        </div>
-    
-        <!-- Add this block for social icons (around line 236) -->
-        <div class="footer-social">
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=athuls.eng@gmail.com" target="_blank"><i class='bx bxl-gmail'></i></a>
-            <a href="https://github.com/Athul2004"><i class='bx bxl-github'></i></a>
-            <a href="https://x.com/AthulS68354"><i class='bx bxl-twitter'></i></a>
-            <a href="https://www.instagram.com/athul___s____/"><i class='bx bxl-instagram'></i></a>
-            <a href="https://www.linkedin.com/in/athul-s-1638a1227/"><i class='bx bxl-linkedin'></i></a>
-            <a href="https://wa.me/919188127331?text=Hello"><i class='bx bxl-whatsapp'></i></a>
-            <a href="tel:+919188127331"><i class='bx bx-phone'></i></a>
-        </div>
-    
-        <div class="footer-iconTop">
-            <a href="#home"><i class='bx bx-up-arrow-alt'></i></a>
-        </div>
-    </footer>
+      </form>
+    </div>
+  </section>
 
-    <!-- scroll reveal -->
-    <script src="https://unpkg.com/scrollreveal"></script>
+  <footer class="footer">
+    <div class="footer-text">
+      <p>Copyright &copy; 2026 by athul | All Right Reserved.</p>
+    </div>
 
-    <!-- typed js-->
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <div class="footer-social">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=athuls.eng@gmail.com" target="_blank"><i class='bx bxl-gmail'></i></a>
+      <a href="https://github.com/Athul2004"><i class='bx bxl-github'></i></a>
+      <a href="https://x.com/AthulS68354"><i class='bx bxl-twitter'></i></a>
+      <a href="https://www.instagram.com/athul___s____/"><i class='bx bxl-instagram'></i></a>
+      <a href="https://www.linkedin.com/in/athul-s-1638a1227/"><i class='bx bxl-linkedin'></i></a>
+      <a href="https://wa.me/919188127331?text=Hello"><i class='bx bxl-whatsapp'></i></a>
+      <a href="tel:+919188127331"><i class='bx bx-phone'></i></a>
+    </div>
 
-    <!-- custom js-->
-     <script src="js/script.js"></script>
+    <div class="footer-iconTop">
+      <a href="#home"><i class='bx bx-up-arrow-alt'></i></a>
+    </div>
+  </footer>
 
-     
+  <!-- Continuous Background Music (Mid Volume, No UI Indicator) -->
+  <audio id="bg-music" autoplay loop preload="auto" playsinline>
+    <source src="audio/back-in-black.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Lenis smooth scroll + GSAP ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+
+  <!-- scroll reveal -->
+  <script src="https://unpkg.com/scrollreveal"></script>
+
+  <!-- typed js -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+  <!-- continuous zig-zag animation + portfolio scripts -->
+  <script src="js/scroll-animation.js"></script>
+  <script src="js/script.js"></script>
 </body>
-
 </html>

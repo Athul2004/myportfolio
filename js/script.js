@@ -1,124 +1,296 @@
 /*======================== toggle icon navbar =======================*/
-let menuIcon = document.querySelector('#menu-icon');
-let navbar = document.querySelector('.navbar');
+const menuIcon = document.querySelector('#menu-icon');
+const navbar = document.querySelector('.navbar');
 
-menuIcon.onclick = () => {
-    menuIcon.classList.toggle('bx-x');
-    navbar.classList.toggle('active');
-};
-
-/*========================scroll section avtive link =======================*/
-
-let sections = document.querySelectorAll('section');
-let navLinks = document.querySelectorAll('header nav a');
-
-window.onscroll = () => {
-    sections.forEach(sec => {
-        let top = window.scrollY;
-        let offset = sec.offsetTop - 150;
-        let height = sec.offsetHeight;
-        let id = sec.getAttribute('id');
-
-
-        if(top >= offset && top < offset + height) {
-            navLinks.forEach(links => {
-                links.classList.remove('active');
-                document.querySelector('header nav a[href*=' + id + ']').classList.add('active');
-            });
-        };
-
-    });
-
-    /*======================== sticky navbar =======================*/
-    let header = document.querySelector('header');
-
-    header.classList.toggle('sticky', window.scrollY > 100);
-
-    /*======================== remove toggle icon navbar when click navbar link (scroll) =======================*/
-    menuIcon.classList.remove('bx-x');
-    navbar.classList.remove('active');
-
-
-
-
-};
-
-function formatExperienceDuration(startValue, endValue) {
-    const parseDate = (value) => {
-        const [year, month, day] = value.split("-").map(Number);
-        return new Date(Date.UTC(year, month - 1, day));
+if (menuIcon && navbar) {
+    menuIcon.onclick = () => {
+        menuIcon.classList.toggle('bx-x');
+        navbar.classList.toggle('active');
     };
-
-    const start = parseDate(startValue);
-    const end = endValue ? parseDate(endValue) : new Date();
-
-    let months = (end.getUTCFullYear() - start.getUTCFullYear()) * 12
-        + end.getUTCMonth() - start.getUTCMonth() + 1;
-    months = Math.max(months, 1);
-
-    const years = Math.floor(months / 12);
-    const remainingMonths = months % 12;
-
-    if (years > 0) {
-        if (remainingMonths === 0) {
-            return `${years} yr${years === 1 ? "" : "s"}`;
-        }
-        return `${years} yr${years === 1 ? "" : "s"} ${remainingMonths} mo${remainingMonths === 1 ? "" : "s"}`;
-    }
-
-    return `${months} mo${months === 1 ? "" : "s"}`;
 }
 
-document.querySelectorAll(".experience-duration").forEach((duration) => {
-    duration.textContent = formatExperienceDuration(
-        duration.dataset.start,
-        duration.dataset.end
-    );
-});
+/*======================== scroll section active link =======================*/
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('header nav a');
+const header = document.querySelector('header');
+
+window.addEventListener(
+    'scroll',
+    () => {
+        const top = window.scrollY;
+
+        sections.forEach((sec) => {
+            const offset = sec.offsetTop - 150;
+            const height = sec.offsetHeight;
+            const id = sec.getAttribute('id');
+            if (!id) return;
+
+            if (top >= offset && top < offset + height) {
+                const targetLink = document.querySelector(`header nav a[href="#${id}"]`);
+                if (targetLink) {
+                    navLinks.forEach((link) => link.classList.remove('active'));
+                    targetLink.classList.add('active');
+                }
+            }
+        });
+
+        /*======================== sticky navbar =======================*/
+        if (header) {
+            header.classList.toggle('sticky', window.scrollY > 100);
+        }
+
+        /*======================== remove toggle icon navbar when scrolling =======================*/
+        if (menuIcon && navbar) {
+            menuIcon.classList.remove('bx-x');
+            navbar.classList.remove('active');
+        }
+    },
+    { passive: true }
+);
 
 /*======================== scroll reveal =======================*/
+if (typeof ScrollReveal === 'function') {
+    ScrollReveal({
+        reset: false,
+        distance: '14px',
+        duration: 700,
+        delay: 40,
+        viewFactor: 0.05,
+    });
 
-ScrollReveal({
-    reset: false,
-    distance: '20px',
-    duration: 2000,
-    delay: 200
-   
-});
+    ScrollReveal().reveal('.education .timeline-item, .experience .timeline-item', {
+        origin: 'bottom',
+        interval: 80,
+    });
 
-// Reveal education timeline items from the left
-ScrollReveal().reveal('.education .timeline-item', { 
-    origin: 'left', 
-    interval: 200 
-});
-
-// Reveal experience timeline items from the right
-ScrollReveal().reveal('.experience .timeline-item', { 
-    origin: 'right', 
-    interval: 200 
-});
-
-ScrollReveal().reveal('.home-content, .heading', { origin: 'top' });
-ScrollReveal().reveal('.home-img, .services-container, .portfolio-box, .contact form', { origin: 'bottom'});
-ScrollReveal().reveal('.home-content h1, .about-img', { origin: 'left'});
-ScrollReveal().reveal('.home-content p, .about-content', { origin: 'right'});
-
-/*====== typed js =========*/
-const typed = new Typed('.multiple-text', {
-    strings: ['Embedded Software Engineer','Embedded Hardware Engineer'],
-    typeSpeed: 50,
-    backSpeed: 50,
-    backDelay: 1000,
-    loop: true
-
-});
-// Add this to your existing script.js
-
-function closepreloader(){
-    document.getElementById("preloader").style.display = 'none';
+    ScrollReveal().reveal('.services-box, .portfolio-box, .contact form', {
+        origin: 'bottom',
+    });
 }
-window.addEventListener("load",function(){
-    setTimeout(closepreloader, 1);
-    
-});
 
+/*======================== typed js =======================*/
+if (typeof Typed === 'function' && document.querySelector('.multiple-text')) {
+    new Typed('.multiple-text', {
+        strings: ['Embedded Software Engineer', 'Embedded Hardware Engineer'],
+        typeSpeed: 50,
+        backSpeed: 50,
+        backDelay: 1000,
+        loop: true,
+    });
+}
+
+/*======================== timeline scroll interconnect line =======================*/
+(function initTimelineConnectors() {
+    const timelines = Array.from(document.querySelectorAll('.timeline'));
+    if (timelines.length === 0) return;
+
+    const entries = timelines
+        .map((timeline) => {
+            const items = Array.from(timeline.querySelectorAll('.timeline-item'));
+            const icons = items
+                .map((item) => ({
+                    item,
+                    icon: item.querySelector('.timeline-icon'),
+                }))
+                .filter((pair) => pair.icon);
+
+            if (icons.length < 2) return null;
+
+            const track = document.createElement('span');
+            track.className = 'timeline-track';
+            track.setAttribute('aria-hidden', 'true');
+
+            const fill = document.createElement('span');
+            fill.className = 'timeline-track-fill';
+            track.appendChild(fill);
+            timeline.appendChild(track);
+
+            return { timeline, icons, track, fill, topOffset: 0, span: 1, iconOffsets: [] };
+        })
+        .filter(Boolean);
+
+    if (entries.length === 0) return;
+
+    function measureTracks() {
+        entries.forEach((entry) => {
+            const offsets = entry.icons.map(({ item, icon }) => ({
+                icon,
+                y: item.offsetTop + icon.offsetTop + icon.offsetHeight * 0.5,
+                x: item.offsetLeft + icon.offsetLeft + icon.offsetWidth * 0.5,
+            }));
+
+            const first = offsets[0];
+            const last = offsets[offsets.length - 1];
+            const span = Math.max(1, last.y - first.y);
+
+            entry.topOffset = first.y;
+            entry.span = span;
+            entry.iconOffsets = offsets;
+
+            entry.track.style.left = `${Math.round(first.x) - 1}px`;
+            entry.track.style.top = `${first.y}px`;
+            entry.track.style.height = `${span}px`;
+        });
+    }
+
+    function updateTracks() {
+        const triggerY = window.innerHeight * 0.62;
+
+        entries.forEach((entry) => {
+            const tlRect = entry.timeline.getBoundingClientRect();
+            const progressPx = triggerY - (tlRect.top + entry.topOffset);
+            const ratio = Math.max(0, Math.min(1, progressPx / entry.span));
+
+            entry.fill.style.transform = `scaleY(${ratio.toFixed(4)})`;
+
+            const activeThresholdY = entry.topOffset + ratio * entry.span;
+            entry.iconOffsets.forEach(({ icon, y }, idx) => {
+                const reached = idx === 0 ? ratio > 0.01 : activeThresholdY >= y - 6;
+                icon.classList.toggle('is-active', reached);
+            });
+        });
+    }
+
+    let rafPending = false;
+    function scheduleUpdate() {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+            rafPending = false;
+            updateTracks();
+        });
+    }
+
+    measureTracks();
+    updateTracks();
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', () => {
+        measureTracks();
+        scheduleUpdate();
+    });
+    window.addEventListener('load', () => {
+        measureTracks();
+        updateTracks();
+    });
+
+    if (typeof ResizeObserver === 'function') {
+        const tlObserver = new ResizeObserver(() => {
+            measureTracks();
+            scheduleUpdate();
+        });
+        entries.forEach((entry) => tlObserver.observe(entry.timeline));
+    }
+})();
+
+/*======================== background music controller =======================*/
+(function initBackgroundAudio() {
+    const audio = document.getElementById('bg-music');
+    if (!audio) return;
+
+    const BG_VOLUME = 0.14;
+    const AUDIO_URL = 'audio/back-in-black.mp3';
+    const unlockEvents = [
+        'pointerdown',
+        'pointerup',
+        'mousedown',
+        'mouseup',
+        'click',
+        'touchstart',
+        'touchend',
+        'keydown',
+    ];
+
+    let unlocked = false;
+    let blobFallbackTried = false;
+
+    audio.volume = BG_VOLUME;
+    audio.loop = true;
+
+    function unbindUnlock() {
+        unlockEvents.forEach((ev) => document.removeEventListener(ev, onUserActivation, true));
+    }
+
+    function loadBlobFallback(shouldPlay) {
+        if (blobFallbackTried) return;
+        blobFallbackTried = true;
+        fetch(AUDIO_URL)
+            .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+            .then((buf) => {
+                audio.src = URL.createObjectURL(new Blob([buf], { type: 'audio/mpeg' }));
+                if (shouldPlay) {
+                    attemptUnmutedPlay().catch(() => primeMutedPlayback());
+                }
+            })
+            .catch(() => {});
+    }
+
+    function attemptUnmutedPlay() {
+        audio.muted = false;
+        audio.volume = BG_VOLUME;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+            return p.then(() => {
+                unlocked = true;
+                unbindUnlock();
+                return true;
+            }).catch((err) => {
+                if (err && err.name === 'NotSupportedError') {
+                    loadBlobFallback(true);
+                }
+                throw err;
+            });
+        }
+        unlocked = true;
+        unbindUnlock();
+        return Promise.resolve(true);
+    }
+
+    function primeMutedPlayback() {
+        if (!audio.paused || unlocked) return;
+        audio.muted = true;
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+            p.catch((err) => {
+                if (err && err.name === 'NotSupportedError') {
+                    loadBlobFallback(true);
+                }
+            });
+        }
+    }
+
+    function onUserActivation() {
+        if (unlocked) return;
+        attemptUnmutedPlay().catch(() => {});
+    }
+
+    unlockEvents.forEach((ev) =>
+        document.addEventListener(ev, onUserActivation, { capture: true, passive: true })
+    );
+
+    audio.addEventListener('error', () => loadBlobFallback(true));
+
+    function initAutoplay() {
+        attemptUnmutedPlay().catch(() => {
+            // Browser blocked unmuted autoplay until interaction; warm-start muted loop for instant unmute
+            primeMutedPlayback();
+        });
+    }
+
+    audio.addEventListener('canplaythrough', () => {
+        if (!unlocked) initAutoplay();
+    }, { once: true });
+
+    setTimeout(() => {
+        if (!unlocked && audio.paused && audio.networkState === 3) {
+            loadBlobFallback(true);
+        }
+    }, 1500);
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAutoplay, { once: true });
+    } else {
+        initAutoplay();
+    }
+    window.addEventListener('load', initAutoplay, { once: true });
+})();
