@@ -16,6 +16,9 @@ const ANIMATION_CONFIG = {
   const preloaderEl = document.getElementById('preloader');
   const preloaderBrand = document.getElementById('preloader-brand');
   const homeCalloutEl = document.getElementById('home-product-callout');
+  const mobileHudTag = document.getElementById('mobile-hud-tag');
+  const mobileHudName = document.getElementById('mobile-hud-name');
+  let lastMobileHudKey = '';
 
   if (!canvas) return;
   const ctx =
@@ -85,6 +88,15 @@ const ANIMATION_CONFIG = {
 
   // Synchronized Iron Man HUD layer annotations across disassembly/reassembly stages
   const LAYER_HUD_STAGES = [
+    {
+      // Stage 1 (#home mobile): Exact same Iron Man callout content as desktop
+      fStart: 1,
+      fEnd: 21,
+      mobileOnly: true,
+      layers: [
+        { u: 0.272, v: 0.155, dx: 0.10, dy: -0.11, dir: 1, w: 0.56, tag: 'MARK-I // 1-NODE EDGE METER', name: "World's First Appliance-Level Monitoring Energy Meter from 1 Node" },
+      ],
+    },
     {
       // Stage 2 (#about): Front bezel unscrewing & opening
       fStart: 22,
@@ -531,11 +543,13 @@ const ANIMATION_CONFIG = {
   }
 
   function getActiveHudStage(frameFloat) {
+    const mobile = isMobileLayout();
     for (let i = 0; i < LAYER_HUD_STAGES.length; i++) {
       const st = LAYER_HUD_STAGES[i];
+      if (st.mobileOnly && !mobile) continue;
       if (frameFloat >= st.fStart && frameFloat <= st.fEnd) {
-        const fade = 3.5;
-        const inA = clamp01((frameFloat - st.fStart) / fade);
+        const fade = st.fStart === 1 ? 1 : 3.5;
+        const inA = st.fStart === 1 ? 1 : clamp01((frameFloat - st.fStart) / fade);
         const outA = st.fEnd === TOTAL_FRAMES ? 1 : clamp01((st.fEnd - frameFloat) / fade);
         const alpha = Math.min(inA, outA);
         return alpha > 0.01 ? { stage: st, alpha } : null;
@@ -545,9 +559,10 @@ const ANIMATION_CONFIG = {
   }
 
   function drawLayerHudOverlay(drawX, drawY, drawW, drawH, hudInfo, now) {
-    if (!hudInfo || hudInfo.alpha <= 0.01 || drawW < 260) return;
+    if (!hudInfo || hudInfo.alpha <= 0.01 || drawW < 220) return;
 
     const { stage, alpha } = hudInfo;
+    const mobile = isMobileLayout();
     const t = now || 0;
     const spin = prefersReducedMotion ? 0 : (t * 0.0011) % (Math.PI * 2);
     const pulsePos = prefersReducedMotion ? 0.5 : (t * 0.00055) % 1;
@@ -555,31 +570,42 @@ const ANIMATION_CONFIG = {
     ctx.save();
     ctx.globalAlpha = alpha;
 
-    const tagSize = Math.max(9.5, Math.min(11.5, drawW * 0.0155));
-    const nameSize = Math.max(11.5, Math.min(14, drawW * 0.019));
+    const tagSize = mobile ? 9.5 : Math.max(9.5, Math.min(11.5, drawW * 0.0155));
+    const nameSize = mobile ? 11.2 : Math.max(11.5, Math.min(14, drawW * 0.019));
+    const padX = 12;
 
     for (let i = 0; i < stage.layers.length; i++) {
       const l = stage.layers[i];
       const ax = drawX + l.u * drawW;
       const ay = drawY + l.v * drawH;
-      const ex = ax + l.dx * drawW;
-      const ey = ay + l.dy * drawH;
-      const barW = l.w * drawW;
-      const endX = ex + l.dir * barW;
+      let ex = ax + l.dx * drawW;
+      let ey = ay + l.dy * drawH;
+      const barW = mobile ? Math.max(112, Math.min(cssWidth * 0.44, l.w * drawW * 1.45)) : l.w * drawW;
       const isUp = l.dy < 0;
+
+      if (mobile) {
+        if (isUp) ey = Math.max(88, ey);
+        else ey = Math.min(drawY + drawH + 34, ey);
+        ex = Math.max(padX, Math.min(cssWidth - padX, ex));
+      }
+
+      let endX = ex + l.dir * barW;
+      if (mobile) {
+        endX = Math.max(padX, Math.min(cssWidth - padX, endX));
+      }
 
       // Target lock reticle on hardware layer
       ctx.save();
       ctx.translate(ax, ay);
       ctx.beginPath();
-      ctx.arc(0, 0, 2.6, 0, Math.PI * 2);
+      ctx.arc(0, 0, mobile ? 2.2 : 2.6, 0, Math.PI * 2);
       ctx.fillStyle = '#0ef';
       ctx.fill();
 
       ctx.rotate(spin * (i % 2 === 0 ? 1 : -1));
-      ctx.setLineDash([7, 5]);
+      ctx.setLineDash([6, 4.5]);
       ctx.beginPath();
-      ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
+      ctx.arc(0, 0, mobile ? 6.5 : 8.5, 0, Math.PI * 2);
       ctx.strokeStyle = 'rgba(0, 238, 255, 0.85)';
       ctx.lineWidth = 1.2;
       ctx.stroke();
@@ -591,7 +617,7 @@ const ANIMATION_CONFIG = {
       ctx.moveTo(ax, ay);
       ctx.lineTo(ex, ey);
       ctx.lineTo(endX, ey);
-      ctx.strokeStyle = 'rgba(0, 238, 255, 0.52)';
+      ctx.strokeStyle = 'rgba(0, 238, 255, 0.56)';
       ctx.lineWidth = 1.25;
       ctx.stroke();
 
@@ -613,12 +639,14 @@ const ANIMATION_CONFIG = {
           py = ey;
         }
         ctx.beginPath();
-        ctx.arc(px, py, 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
-        ctx.shadowColor = '#0ef';
-        ctx.shadowBlur = 8;
+        ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 238, 255, 0.25)';
         ctx.fill();
-        ctx.shadowBlur = 0;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
       }
 
       // Diamond elbow joint + terminal cap tick
@@ -626,25 +654,52 @@ const ANIMATION_CONFIG = {
       ctx.fillRect(ex - 2, ey - 2, 4, 4);
       ctx.fillRect(endX - 1.5, ey - 1.5, 3, 3);
 
-      // Fast crisp halo outline + sharp HUD typography (zero GPU shadowBlur cost)
-      const textX = l.dir > 0 ? ex + 6 : ex - 6;
-      const maxW = Math.max(40, barW - 8);
-      ctx.textAlign = l.dir > 0 ? 'left' : 'right';
+      // Fast crisp halo outline + sharp HUD typography (wrap cleanly on mobile so full text stays readable)
+      const dirSign = endX >= ex ? 1 : -1;
+      const shelfSpan = Math.abs(endX - ex);
+      const textX = dirSign > 0 ? ex + 5 : ex - 5;
+      const maxW = Math.max(40, shelfSpan - 6);
+      ctx.textAlign = dirSign > 0 ? 'left' : 'right';
       ctx.lineJoin = 'round';
       ctx.strokeStyle = 'rgba(0, 0, 0, 0.92)';
       ctx.lineWidth = 3;
 
-      if (isUp) {
-        ctx.font = `700 ${tagSize}px ui-monospace, Consolas, monospace`;
-        ctx.fillStyle = '#0ef';
-        ctx.textBaseline = 'bottom';
-        ctx.strokeText(l.tag, textX, ey - nameSize - 7, maxW);
-        ctx.fillText(l.tag, textX, ey - nameSize - 7, maxW);
+      ctx.font = `600 ${nameSize}px "Poppins", sans-serif`;
+      let nameLines = [l.name];
+      if (mobile && typeof ctx.measureText === 'function' && ctx.measureText(l.name).width > maxW) {
+        const words = l.name.split(' ');
+        const lines = [];
+        let line = '';
+        for (let wi = 0; wi < words.length; wi++) {
+          const test = line ? `${line} ${words[wi]}` : words[wi];
+          if (ctx.measureText(test).width > maxW && line) {
+            lines.push(line);
+            line = words[wi];
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+        nameLines = lines.slice(0, 3);
+      }
 
+      const lineH = nameSize + 2.5;
+      if (isUp) {
+        const bottomY = ey - 5;
         ctx.font = `600 ${nameSize}px "Poppins", sans-serif`;
         ctx.fillStyle = '#f8fafc';
-        ctx.strokeText(l.name, textX, ey - 5, maxW);
-        ctx.fillText(l.name, textX, ey - 5, maxW);
+        ctx.textBaseline = 'bottom';
+        for (let li = 0; li < nameLines.length; li++) {
+          const yPos = bottomY - (nameLines.length - 1 - li) * lineH;
+          ctx.strokeText(nameLines[li], textX, yPos, maxW);
+          ctx.fillText(nameLines[li], textX, yPos, maxW);
+        }
+
+        ctx.font = `700 ${tagSize}px ui-monospace, Consolas, monospace`;
+        ctx.fillStyle = '#0ef';
+        const tagY = bottomY - nameLines.length * lineH - 2;
+        ctx.strokeText(l.tag, textX, tagY, maxW);
+        ctx.fillText(l.tag, textX, tagY, maxW);
       } else {
         ctx.font = `700 ${tagSize}px ui-monospace, Consolas, monospace`;
         ctx.fillStyle = '#0ef';
@@ -654,8 +709,11 @@ const ANIMATION_CONFIG = {
 
         ctx.font = `600 ${nameSize}px "Poppins", sans-serif`;
         ctx.fillStyle = '#f8fafc';
-        ctx.strokeText(l.name, textX, ey + tagSize + 9, maxW);
-        ctx.fillText(l.name, textX, ey + tagSize + 9, maxW);
+        for (let li = 0; li < nameLines.length; li++) {
+          const yPos = ey + tagSize + 9 + li * lineH;
+          ctx.strokeText(nameLines[li], textX, yPos, maxW);
+          ctx.fillText(nameLines[li], textX, yPos, maxW);
+        }
       }
     }
 
@@ -780,7 +838,7 @@ const ANIMATION_CONFIG = {
     let drawW;
 
     if (isMobileLayout()) {
-      drawW = Math.min(cssWidth * 1.04, (cssHeight * 0.6) / aspect);
+      drawW = Math.min(cssWidth * 0.96, (cssHeight * 0.44) / aspect);
     } else {
       drawW = Math.min(cssWidth * 0.5, (cssHeight * 0.84) / aspect);
     }
@@ -789,7 +847,8 @@ const ANIMATION_CONFIG = {
     const drawH = drawW * aspect;
 
     const centerX = centerXRatio * cssWidth;
-    const centerY = (isMobileLayout() ? 0.5 : 0.51) * cssHeight;
+    const mobileCenterY = lerp(0.27, 0.36, clamp01((frameIndex - 1) / 24));
+    const centerY = (isMobileLayout() ? mobileCenterY : 0.51) * cssHeight;
 
     const drawX = centerX - drawW * 0.5;
     const drawY = centerY - drawH * 0.5;
@@ -810,7 +869,7 @@ const ANIMATION_CONFIG = {
     if (fallbackMode) {
       featherEdges(drawX, drawY, drawW, drawH);
     }
-    if (!isMobileLayout() && hudInfo) {
+    if (hudInfo) {
       drawLayerHudOverlay(drawX, drawY, drawW, drawH, hudInfo, now);
     }
   }
@@ -865,8 +924,31 @@ const ANIMATION_CONFIG = {
       : 0;
     const fanAngle = ((now || 0) * FAN_RAD_PER_MS) % (Math.PI * 2);
 
-    const hudInfo = !fallbackMode && !isMobileLayout() ? getActiveHudStage(currentFrame) : null;
+    const hudInfo = !fallbackMode ? getActiveHudStage(currentFrame) : null;
     const hudAnimating = !!(hudInfo && !prefersReducedMotion && !document.hidden);
+
+    if (isMobileLayout() && mobileHudTag && mobileHudName) {
+      let mTag = 'MARK-I // 1-NODE EDGE METER';
+      let mName = "World's First Appliance-Level Monitoring Energy Meter from 1 Node";
+      const stInfo = !fallbackMode ? getActiveHudStage(currentFrame) : null;
+      if (stInfo && stInfo.stage.layers.length > 0) {
+        const idx = Math.min(
+          stInfo.stage.layers.length - 1,
+          Math.floor(
+            clamp01((currentFrame - stInfo.stage.fStart) / Math.max(1, stInfo.stage.fEnd - stInfo.stage.fStart)) *
+              stInfo.stage.layers.length
+          )
+        );
+        mTag = stInfo.stage.layers[idx].tag;
+        mName = stInfo.stage.layers[idx].name;
+      }
+      const key = `${mTag}|${mName}`;
+      if (key !== lastMobileHudKey) {
+        mobileHudTag.textContent = mTag;
+        mobileHudName.textContent = mName;
+        lastMobileHudKey = key;
+      }
+    }
 
     if (fallbackMode) {
       if (
@@ -905,13 +987,6 @@ const ANIMATION_CONFIG = {
     return Array.from(set);
   }
 
-  function getOptimalBitmapSize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-    const stageW = isMobileLayout() ? cssWidth : cssWidth * 0.5;
-    const w = Math.min(1920, Math.max(1120, Math.ceil(stageW * dpr * 1.15)));
-    return { w, h: Math.round(w * (9 / 16)) };
-  }
-
   function loadFrame(index) {
     return new Promise((resolve) => {
       const img = new Image();
@@ -920,12 +995,7 @@ const ANIMATION_CONFIG = {
         let readyFrame = img;
         if (typeof createImageBitmap === 'function') {
           try {
-            const { w, h } = getOptimalBitmapSize();
-            readyFrame = await createImageBitmap(img, {
-              resizeWidth: w,
-              resizeHeight: h,
-              resizeQuality: 'medium',
-            });
+            readyFrame = await createImageBitmap(img);
           } catch {
             readyFrame = img;
           }
@@ -941,7 +1011,7 @@ const ANIMATION_CONFIG = {
     });
   }
 
-  async function runLoadPool(indices, concurrency, onStep) {
+  async function runLoadPool(indices, concurrency, onStep, yieldMs) {
     let cursor = 0;
     let completed = 0;
     const workers = Array.from({ length: Math.min(concurrency, indices.length) }, async () => {
@@ -950,6 +1020,9 @@ const ANIMATION_CONFIG = {
         await loadFrame(idx);
         completed++;
         if (onStep) onStep(completed);
+        if (yieldMs) {
+          await new Promise((r) => setTimeout(r, yieldMs));
+        }
       }
     });
     await Promise.all(workers);
@@ -1070,9 +1143,9 @@ const ANIMATION_CONFIG = {
     criticalFramesFinished = true;
     needsRedraw = true;
 
-    // Stream remaining frames silently after entrance settle so #home reveal stays butter-smooth
+    // Stream remaining frames gently in the background so scrolling stays lag-free
     if (remaining.length > 0) {
-      setTimeout(() => runLoadPool(remaining, 4), 350);
+      setTimeout(() => runLoadPool(remaining, 3, null, 8), 350);
     }
   }
 
