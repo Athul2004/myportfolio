@@ -16,9 +16,6 @@ const ANIMATION_CONFIG = {
   const preloaderEl = document.getElementById('preloader');
   const preloaderBrand = document.getElementById('preloader-brand');
   const homeCalloutEl = document.getElementById('home-product-callout');
-  const mobileHudTag = document.getElementById('mobile-hud-tag');
-  const mobileHudName = document.getElementById('mobile-hud-name');
-  let lastMobileHudKey = '';
 
   if (!canvas) return;
   const ctx =
@@ -926,29 +923,6 @@ const ANIMATION_CONFIG = {
 
     const hudInfo = !fallbackMode ? getActiveHudStage(currentFrame) : null;
     const hudAnimating = !!(hudInfo && !prefersReducedMotion && !document.hidden);
-
-    if (isMobileLayout() && mobileHudTag && mobileHudName) {
-      let mTag = 'MARK-I // 1-NODE EDGE METER';
-      let mName = "World's First Appliance-Level Monitoring Energy Meter from 1 Node";
-      const stInfo = !fallbackMode ? getActiveHudStage(currentFrame) : null;
-      if (stInfo && stInfo.stage.layers.length > 0) {
-        const idx = Math.min(
-          stInfo.stage.layers.length - 1,
-          Math.floor(
-            clamp01((currentFrame - stInfo.stage.fStart) / Math.max(1, stInfo.stage.fEnd - stInfo.stage.fStart)) *
-              stInfo.stage.layers.length
-          )
-        );
-        mTag = stInfo.stage.layers[idx].tag;
-        mName = stInfo.stage.layers[idx].name;
-      }
-      const key = `${mTag}|${mName}`;
-      if (key !== lastMobileHudKey) {
-        mobileHudTag.textContent = mTag;
-        mobileHudName.textContent = mName;
-        lastMobileHudKey = key;
-      }
-    }
 
     if (fallbackMode) {
       if (
